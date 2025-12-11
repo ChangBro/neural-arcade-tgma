@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEURAL ARCADE — Киберпанк игровой хаб
+   Дизайн: неоновый, тёмный, с глитч-эффектами
+   Оптимизировано для мобильных Telegram WebView
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Google Fonts — Orbitron (киберпанк) + JetBrains Mono (терминал) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Неоновая палитра */
+  --neon-cyan: #22d3ee;
+  --neon-pink: #f472b6;
+  --neon-orange: #fb923c;
+  --neon-green: #4ade80;
+  --neon-purple: #a78bfa;
+  --neon-blue: #60a5fa;
+
+  /* Фоны */
+  --bg-dark: #0a0a0f;
+  --bg-card: rgba(15, 15, 25, 0.85);
+
+  /* Glow эффекты — лёгкие */
+  --glow-cyan: 0 0 20px rgba(34, 211, 238, 0.3);
+  --glow-pink: 0 0 20px rgba(244, 114, 182, 0.3);
+}
+
+/* ═══ Базовые стили ═══ */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: #fff;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ═══ Типографика ═══ */
+.font-cyber {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══ Кастомные анимации — оптимизированные ═══ */
+
+/* Базовые анимации */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Игровые анимации */
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes fall {
+  0% { transform: translateY(-20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Particle анимации — оптимизированные */
+@keyframes particle-burst {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx, 30px), var(--ty, 30px)) scale(0); opacity: 0; }
+}
+
+/* Утилитарные классы */
+.animate-fade-in { animation: fade-in 0.3s ease-out; }
+.animate-pop { animation: pop 0.25s ease-out; }
+.animate-shake { animation: shake 0.4s ease-in-out; }
+.animate-explode { animation: explode 0.4s ease-out forwards; }
+.animate-fall { animation: fall 0.3s ease-out; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ═══ 2048 Space Galaxy ═══ */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+
+/* ═══ Schulte Matrix ═══ */
+@keyframes hack-success {
+  0% { box-shadow: 0 0 0 rgba(74, 222, 128, 0); }
+  50% { box-shadow: 0 0 30px rgba(74, 222, 128, 0.6); }
+  100% { box-shadow: 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+@keyframes terminal-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-hack-success { animation: hack-success 0.4s ease-out; }
+.animate-terminal-blink { animation: terminal-blink 1s step-end infinite; }
+
+/* ═══ Color Switch ═══ */
+@keyframes color-burst {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-color-burst { animation: color-burst 0.4s ease-out forwards; }
+
+/* ═══ Stack Tower ═══ */
+@keyframes perfect-glow {
+  0% { box-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+  50% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); }
+  100% { box-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+.animate-perfect-glow { animation: perfect-glow 0.5s ease-out; }
+
+/* ═══ Combo Blast специфичные ═══ */
+@keyframes shatter {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+@keyframes melt {
+  0% { transform: scaleY(1) translateY(0); opacity: 1; }
+  100% { transform: scaleY(0) translateY(20px); opacity: 0; }
+}
+
+@keyframes vortex {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); opacity: 1; }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(2px, 2px); }
+}
+
+.animate-shatter { animation: shatter 0.4s ease-out forwards; }
+.animate-melt { animation: melt 0.5s ease-in forwards; }
+.animate-vortex { animation: vortex 0.5s ease-in forwards; }
+.animate-glitch { animation: glitch 0.4s steps(1) forwards; }
+
+/* Particles */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  animation: particle-burst 0.6s ease-out forwards;
+}
+
+/* ═══ Safe Area для iPhone X+ ═══ */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ═══ Медиа-запросы ═══ */
+@media (max-height: 640px) {
+  .text-6xl { font-size: 3rem; }
+  .text-5xl { font-size: 2.5rem; }
+  .p-4 { padding: 0.75rem; }
+  .gap-4 { gap: 0.75rem; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .text-6xl { font-size: 2.5rem; }
+  .p-4 { padding: 0.5rem; }
+}
+
+/* ═══ Скроллбар — киберпанк стиль ═══ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-cyan);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink);
+}
